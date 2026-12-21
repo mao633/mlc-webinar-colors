@@ -73,9 +73,6 @@ h1{font-size:clamp(34px,5vw,56px);margin-bottom:22px}
 .hp{position:absolute;left:-9999px}
 
 /* sections */
-.logos{padding:34px 0;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);text-align:center}
-.logos p{font-size:13px;font-weight:700;margin-bottom:14px}
-.logos img{max-width:100%;height:auto}
 .pitch{background:var(--g1);padding:84px 0}
 .pitch .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .pitch h2{font-size:clamp(28px,3.6vw,42px)}
@@ -125,7 +122,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <main>
 <section class="wrap hero">
   <div>
-    <p class="eyebrow"><b data-i18n="badge">Webinar gratuito</b> &nbsp;<span data-i18n="duration">45 minuti · in italiano</span></p>
     <h1 data-i18n="h1">Lean Presentation Design 2.0: l'arte di fare presentazioni <span class="scribble">ai tempi dell'AI</span></h1>
     <p class="lede" data-i18n="lede"></p>
 
@@ -162,11 +158,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     </form>
   </aside>
 </section>
-
-<section class="logos"><div class="wrap">
-  <p data-i18n="clients"></p>
-  <img src="/Assets/Home_client-logos.svg" alt="MLC clients" onerror="this.parentNode.style.display='none'">
-</div></section>
 
 <section class="pitch"><div class="wrap grid">
   <h2 data-i18n="pitchH"></h2>
@@ -207,7 +198,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <section class="final">
   <div class="wrap">
     <h2 data-i18n="finalH"></h2>
-    <p data-i18n="finalP"></p>
     <a class="btn" href="#form" data-i18n="cta"></a>
   </div>
 </section>
@@ -249,7 +239,7 @@ const T = {
   bookEyebrow:'La nuova edizione', bookH:"Lean Presentation Design, aggiornato per l'era dell'AI",
   bookP:"Il libro di Maurizio La Cava torna in una versione rivista e ampliata. Stesso metodo, nuovi esempi e un capitolo pensato per chi oggi lavora con strumenti di AI generativa.",
   bookBtn:'Scopri il libro', bookBtn2:'Iscriviti al webinar',
-  spEyebrow:'Il tuo speaker', spRole:'Autore di Lean Presentation Design · MLC Presentation Design Consulting',
+  spEyebrow:'Meet the author', spRole:'CEO e co-founder di MLC',
   spBio:'Da anni aiuta aziende e professionisti a costruire presentazioni più chiare, più rapide da realizzare e più efficaci con chi le ascolta. Il suo metodo, il Lean Presentation Design, è oggi alla base dei corsi e degli strumenti MLC.',
   pill2:'Formazione aziendale', pill3:'Presentazioni e AI',
   finalH:'Giovedì 21 gennaio, alle 12:00', finalP:'45 minuti per capire come fare presentazioni migliori con l\'AI, senza passare ore sulle slide.',
@@ -278,7 +268,7 @@ const T = {
   bookEyebrow:'The new edition', bookH:'Lean Presentation Design, updated for the age of AI',
   bookP:"Maurizio La Cava's book is back in a revised and expanded version. Same method, new examples and a chapter for anyone working with generative AI tools today.",
   bookBtn:'Discover the book', bookBtn2:'Register for the webinar',
-  spEyebrow:'Your speaker', spRole:'Author of Lean Presentation Design · MLC Presentation Design Consulting',
+  spEyebrow:'Meet the author', spRole:'CEO and co-founder of MLC',
   spBio:'For years he has helped companies and professionals build presentations that are clearer, faster to produce and more effective with their audience. His method, Lean Presentation Design, is now the foundation of MLC courses and tools.',
   pill2:'Corporate training', pill3:'Presentations and AI',
   finalH:'Thursday, January 21, at 17:00 CET', finalP:'45 minutes to learn how to make better presentations with AI, without spending hours on slides.',
