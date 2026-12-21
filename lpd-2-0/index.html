@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Presentation Design 2.0 · Webinar con Maurizio La Cava</title>
+<meta name="description" content="Webinar gratuito di 45 minuti, giovedì 21 gennaio 2027 alle 12:00. Maurizio La Cava presenta la nuova edizione di Lean Presentation Design e mostra come fare presentazioni ai tempi dell'AI.">
+<meta property="og:title" content="Lean Presentation Design 2.0: l'arte di fare presentazioni ai tempi dell'AI">
+<meta property="og:description" content="Webinar gratuito con Maurizio La Cava · giovedì 21 gennaio 2027 · 12:00-12:45">
+<meta property="og:image" content="https://webinar.mlcpresentations.com/lpd-2-0/assets/og-webinar.jpg">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"Event","name":"Lean Presentation Design 2.0: l'arte di fare presentazioni ai tempi dell'AI","startDate":"2027-01-21T12:00:00+01:00","endDate":"2027-01-21T12:45:00+01:00","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","inLanguage":"it","isAccessibleForFree":true,"performer":{"@type":"Person","name":"Maurizio La Cava"},"organizer":{"@type":"Organization","name":"MLC Presentation Design Consulting","url":"https://mlcpresentations.com"}},
+{"@context":"https://schema.org","@type":"Event","name":"Lean Presentation Design 2.0: the art of making presentations in the age of AI","startDate":"2027-01-21T17:00:00+01:00","endDate":"2027-01-21T17:45:00+01:00","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","inLanguage":"en","isAccessibleForFree":true,"performer":{"@type":"Person","name":"Maurizio La Cava"},"organizer":{"@type":"Organization","name":"MLC Presentation Design Consulting","url":"https://mlcpresentations.com"}}]
+</script>
+<style>
+@font-face{font-family:'Gilroy';src:url('/lpd-2-0/fonts/Gilroy-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Gilroy';src:url('/lpd-2-0/fonts/Gilroy-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Gilroy';src:url('/lpd-2-0/fonts/Gilroy-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--black:#000;--white:#fff;--yellow:#FFDB46;--g3:#4E4E4E;--g1:#F6F6F6;--g2:#E6E6E6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Gilroy','Aptos',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--g3);line-height:1.55;background:var(--white)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--black);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header{padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+header img{height:38px;width:auto;display:block}
+.logo-fallback{font-weight:800;color:#000;font-size:20px;text-decoration:none}
+.lang{display:inline-flex;border:2px solid #000;border-radius:99px;overflow:hidden}
+.lang button{font:inherit;font-weight:800;font-size:13px;padding:6px 14px;border:0;background:#fff;color:#000;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--yellow)}
+.lang button:focus-visible{outline:2px solid #000;outline-offset:-4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:36px 0 72px;align-items:start}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--g3);margin-bottom:16px}
+.eyebrow b{background:var(--yellow);color:#000;padding:3px 10px;border-radius:2px}
+h1{font-size:clamp(34px,5vw,56px);margin-bottom:22px}
+.scribble{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 90%,transparent 90%);padding:0 2px}
+.lede{font-size:19px;max-width:560px;margin-bottom:30px}
+.topics h2{font-size:20px;margin-bottom:14px}
+.topics li{list-style:none;display:grid;grid-template-columns:28px 1fr;margin-bottom:14px}
+.topics li::before{content:"→";color:#E0B400;font-weight:800}
+.topics strong{color:#000;display:block}
+.topics span{font-size:15px}
+.topics li.bonus{border-left:4px solid var(--yellow);padding-left:12px;grid-template-columns:1fr}
+.topics li.bonus::before{content:none}
+.topics li.bonus strong{display:flex;align-items:center;gap:10px}
+.gift{display:inline-flex;flex:none}
+.gift svg{width:22px;height:22px}
+
+/* form */
+.form-card{position:sticky;top:24px;background:#fff;border:2px solid #000;border-radius:6px;padding:28px;box-shadow:8px 8px 0 0 #000}
+.form-card h2{font-size:24px;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:2px 0 16px;font-weight:800;color:#000;font-size:15px}
+.meta span.i{display:inline-flex;align-items:center;gap:8px}
+.meta svg{width:20px;height:20px;flex:none}
+.form-card p.sub{font-size:14px;margin-bottom:18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:#000;margin-bottom:4px}
+.field input{width:100%;padding:12px;border:1px solid #bdbdbd;border-radius:4px;font:inherit;color:#000;background:#fff}
+.field input:focus{outline:2px solid var(--yellow);border-color:#000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.privacy{display:flex;gap:8px;font-size:12.5px;margin:14px 0}
+.privacy input{margin-top:3px}
+.btn{display:inline-block;background:var(--yellow);color:#000;border:0;border-radius:4px;font:inherit;font-weight:800;padding:15px 26px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(.95)}
+.btn.block{width:100%;font-size:17px}
+.msg{margin-top:12px;font-size:14px;display:none}
+.msg.ok{display:block;color:#0a6b2d;font-weight:700}
+.msg.err{display:block;color:#b00020}
+.hp{position:absolute;left:-9999px}
+
+/* sections */
+.logos{padding:34px 0;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);text-align:center}
+.logos p{font-size:13px;font-weight:700;margin-bottom:14px}
+.logos img{max-width:100%;height:auto}
+.pitch{background:var(--g1);padding:84px 0}
+.pitch .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.pitch h2{font-size:clamp(28px,3.6vw,42px)}
+.pitch p{font-size:18px;margin-bottom:16px}
+.pitch p strong{color:#000}
+.book{background:#000;color:#fff;padding:84px 0}
+.book .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.cover{aspect-ratio:3/4;background:#1c1c1c;border:1px dashed #666;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;text-align:center;padding:20px}
+.book img.cover-img{width:100%;display:block}
+.book .eyebrow{color:var(--yellow)}
+.book h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin-bottom:16px}
+.book p{color:#ddd;font-size:18px;margin-bottom:14px}
+.book .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.speaker{background:var(--g1);padding:84px 0}
+.speaker .grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center}
+.portrait{aspect-ratio:1/1;background:var(--g2);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--g3);font-size:14px;text-align:center;padding:20px}
+.speaker img.portrait-img{width:100%;border-radius:6px;display:block}
+.speaker h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.speaker .role{font-weight:700;margin-bottom:16px}
+.speaker p{font-size:17px;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{border:1px solid #000;color:#000;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700}
+.final{background:#000;color:#fff;padding:84px 0;text-align:center}
+.final h2{color:#fff;font-size:clamp(28px,4vw,46px);margin-bottom:14px}
+.final p{color:#ddd;font-size:18px;max-width:620px;margin:0 auto 26px}
+footer{padding:26px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+@media(max-width:900px){
+ .hero,.pitch .grid,.book .grid,.speaker .grid{grid-template-columns:1fr;gap:32px}
+ .form-card{position:static;order:-1}
+ .pitch,.book,.speaker,.final{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="/" class="logo-fallback" aria-label="MLC"><img src="/lpd-2-0/assets/logo-mlc.png" alt="MLC" onerror="this.replaceWith(document.createTextNode('MLC'))"></a>
+  <div class="lang" role="group" aria-label="Language / Lingua">
+    <button type="button" data-lang="it" aria-pressed="true">IT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow"><b data-i18n="badge">Webinar gratuito</b> &nbsp;<span data-i18n="duration">45 minuti · in italiano</span></p>
+    <h1 data-i18n="h1">Lean Presentation Design 2.0: l'arte di fare presentazioni <span class="scribble">ai tempi dell'AI</span></h1>
+    <p class="lede" data-i18n="lede"></p>
+
+    <div class="topics">
+      <h2 data-i18n="topicsTitle"></h2>
+      <ul>
+        <li><div><strong data-i18n="t1h"></strong><span data-i18n="t1p"></span></div></li>
+        <li><div><strong data-i18n="t2h"></strong><span data-i18n="t2p"></span></div></li>
+        <li><div><strong data-i18n="t3h"></strong><span data-i18n="t3p"></span></div></li>
+        <li class="bonus"><div><strong><span class="gift"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></span><span data-i18n="bonus"></span></strong><!-- DA DEFINIRE: conferma risorsa --></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="form-card" id="form">
+    <h2 data-i18n="formTitle"></h2>
+    <div class="meta">
+      <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="date"></span></span>
+      <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="time"></span></span>
+    </div>
+    <p class="sub" data-i18n="formSub"></p>
+    <form id="reg" novalidate>
+      <div class="row">
+        <div class="field"><label for="nome" data-i18n="fName"></label><input id="nome" name="nome" autocomplete="given-name" required></div>
+        <div class="field"><label for="cognome" data-i18n="fSurname"></label><input id="cognome" name="cognome" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="email" data-i18n="fEmail"></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="ruolo" data-i18n="fRole"></label><input id="ruolo" name="ruolo" autocomplete="organization-title"></div>
+      <div class="field"><label for="azienda" data-i18n="fCompany"></label><input id="azienda" name="azienda" autocomplete="organization"></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="privacy"><input type="checkbox" id="privacy" required><span data-i18n="privacy"></span></label>
+      <button class="btn block" type="submit" data-i18n="cta"></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </aside>
+</section>
+
+<section class="logos"><div class="wrap">
+  <p data-i18n="clients"></p>
+  <img src="/Assets/Home_client-logos.svg" alt="MLC clients" onerror="this.parentNode.style.display='none'">
+</div></section>
+
+<section class="pitch"><div class="wrap grid">
+  <h2 data-i18n="pitchH"></h2>
+  <div>
+    <p data-i18n="pitch1"></p>
+    <p data-i18n="pitch2"></p>
+    <p data-i18n="pitch3"></p>
+  </div>
+</div></section>
+
+<section class="book"><div class="wrap grid">
+  <div>
+    <img class="cover-img" src="/lpd-2-0/assets/book-cover-3d.webp" alt="Lean Presentation Design" onerror="this.outerHTML='<div class=&quot;cover&quot;>Cover</div>'">
+  </div>
+  <div>
+    <p class="eyebrow" data-i18n="bookEyebrow"></p>
+    <h2 data-i18n="bookH"></h2>
+    <p data-i18n="bookP"></p>
+    <div class="actions">
+      <a class="btn" id="bookLink" href="https://www.amazon.it/dp/883519606X" target="_blank" rel="noopener" data-i18n="bookBtn"></a>
+      <a class="btn ghost" href="#form" data-i18n="bookBtn2"></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="speaker"><div class="wrap grid">
+  <img class="portrait-img" src="/lpd-2-0/assets/maurizio-portrait.webp" alt="Maurizio La Cava" onerror="this.outerHTML='<div class=&quot;portrait&quot;>Foto Maurizio / Photo<br>photo</div>'">
+  <div>
+    <p class="eyebrow" data-i18n="spEyebrow"></p>
+    <h2>Maurizio La Cava</h2>
+    <p class="role" data-i18n="spRole"></p>
+    <p data-i18n="spBio"></p>
+    <!-- DA CONFERMARE: bio definitiva di Maurizio -->
+    <div class="pills"><span>Lean Presentation Design</span><span data-i18n="pill2"></span><span data-i18n="pill3"></span></div>
+  </div>
+</div></section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="finalH"></h2>
+    <p data-i18n="finalP"></p>
+    <a class="btn" href="#form" data-i18n="cta"></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2027 MLC Presentation Design Consulting</span>
+  <span><a href="https://www.iubenda.com/privacy-policy/62712785" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://mlcpresentations.com">mlcpresentations.com</a></span>
+</div></footer>
+
+<script>
+const CONFIG = {
+  ENDPOINT: '/api/register-lpd',
+  // Due sessioni lo stesso giorno: IT alle 12:00, EN alle 17:00 (CET)
+  WEBINAR_DATE: { it: '2027-01-21T12:00:00+01:00', en: '2027-01-21T17:00:00+01:00' },
+  BOOK_URL: { it: 'https://www.amazon.it/dp/883519606X', en: 'https://www.amazon.it/dp/B0HTZM1M87' }
+};
+const PRIV = 'https://www.iubenda.com/privacy-policy/62712785';
+const T = {
+ it: {
+  title:'Lean Presentation Design 2.0 · Webinar con Maurizio La Cava',
+  badge:'Webinar gratuito', duration:'45 minuti · in italiano',
+  h1:"Lean Presentation Design 2.0: l'arte di fare presentazioni <span class=\"scribble\">ai tempi dell'AI</span>",
+  lede:"L'AI ormai crea slide in pochi secondi, ma una presentazione che funziona non è solo una questione di velocità. Maurizio La Cava presenta in questo webinar la nuova edizione del suo libro e ti mostra come usare l'AI senza perdere chiarezza, messaggio e impatto nelle tue presentazioni.",
+  topicsTitle:'Cosa porti a casa',
+  t1h:"Cosa sa fare l'AI con le presentazioni e dove si ferma", t1p:"Tutti i tool promettono slide pronte in un clic. Vedrai cosa fanno bene e dove serve ancora il tuo metodo.",
+  t2h:'Il metodo Lean prima del prompt', t2p:"Obiettivo, messaggio e struttura: cosa decidere tu prima di chiedere qualcosa all'AI, per lavorare meno sulle slide.",
+  t3h:'Cosa cambia nella nuova edizione del libro', t3p:'Le novità di Lean Presentation Design 2.0.',
+  bonus:"Partecipando avrai accesso all'estratto della nuova edizione",
+  formTitle:'Riserva il mio posto', date:'Giovedì 21 gennaio 2027', time:'12:00-12:45',
+  formSub:'Webinar online in italiano su Microsoft Teams. Se non riesci a esserci, ricevi comunque la registrazione.',
+  fName:'Nome', fSurname:'Cognome', fEmail:'Email di lavoro', fRole:'Ruolo', fCompany:'Azienda (facoltativo)',
+  privacy:'Ho letto la <a href="'+PRIV+'" target="_blank" rel="noopener">privacy policy</a> e acconsento al trattamento dei miei dati per ricevere informazioni sul webinar.',
+  cta:'Riserva il mio posto', clients:'I nostri clienti',
+  pitchH:'Tutte le AI provano a fare le presentazioni al posto tuo. Il problema resta lo stesso.',
+  pitch1:"Per la maggior parte delle aziende fare presentazioni è un'attività che porta via troppo tempo. Per questo ogni nuovo strumento di AI promette di risolverla.",
+  pitch2:'Ma una slide generata in dieci secondi che nessuno capisce <strong>non fa risparmiare tempo</strong>, lo sposta altrove: a chi deve correggerla, a chi deve ascoltarla, a chi deve decidere.',
+  pitch3:"Nel webinar vedrai come il metodo Lean Presentation Design diventa il punto di partenza per usare l'AI bene: <strong>prima si decide cosa dire, poi si lascia fare alla macchina la parte ripetitiva.</strong>",
+  bookEyebrow:'La nuova edizione', bookH:"Lean Presentation Design, aggiornato per l'era dell'AI",
+  bookP:"Il libro di Maurizio La Cava torna in una versione rivista e ampliata. Stesso metodo, nuovi esempi e un capitolo pensato per chi oggi lavora con strumenti di AI generativa.",
+  bookBtn:'Scopri il libro', bookBtn2:'Iscriviti al webinar',
+  spEyebrow:'Il tuo speaker', spRole:'Autore di Lean Presentation Design · MLC Presentation Design Consulting',
+  spBio:'Da anni aiuta aziende e professionisti a costruire presentazioni più chiare, più rapide da realizzare e più efficaci con chi le ascolta. Il suo metodo, il Lean Presentation Design, è oggi alla base dei corsi e degli strumenti MLC.',
+  pill2:'Formazione aziendale', pill3:'Presentazioni e AI',
+  finalH:'Giovedì 21 gennaio, alle 12:00', finalP:'45 minuti per capire come fare presentazioni migliori con l\'AI, senza passare ore sulle slide.',
+  ok:'Fatto, sei iscritto. Ti abbiamo scritto una mail di conferma.', errF:'Controlla nome, cognome ed email.', errP:'Serve il consenso alla privacy policy.',
+  errS:'Qualcosa è andato storto. Riprova tra poco o scrivi a info@mlcpresentations.com.'
+ },
+ en: {
+  title:'Lean Presentation Design 2.0 · Webinar with Maurizio La Cava',
+  badge:'Free webinar', duration:'45 minutes · in English',
+  h1:'Lean Presentation Design 2.0: the art of making presentations <span class="scribble">in the age of AI</span>',
+  lede:"AI can now create slides in seconds, but an effective presentation is not just a matter of speed. In this webinar, Maurizio La Cava presents the new edition of his book and shows you how to use AI without losing clarity, message and impact in your presentations.",
+  topicsTitle:"What you'll take away",
+  t1h:'What AI can do with presentations, and where it stops', t1p:'Every tool promises slides in one click. You will see what they do well and where your method is still needed.',
+  t2h:'The Lean method before the prompt', t2p:'Goal, message and structure: what you should decide before asking AI anything, so you spend less time on slides.',
+  t3h:"What's new in the new edition of the book", t3p:'The novelties of Lean Presentation Design 2.0.',
+  bonus:'Attend and get access to an excerpt of the new edition',
+  formTitle:'Reserve my seat', date:'Thursday, January 21, 2027', time:'17:00-17:45 CET',
+  formSub:"Online webinar in English on Microsoft Teams. If you can't make it live, you will still receive the recording.",
+  fName:'First name', fSurname:'Last name', fEmail:'Work email', fRole:'Role', fCompany:'Company (optional)',
+  privacy:'I have read the <a href="'+PRIV+'" target="_blank" rel="noopener">privacy policy</a> and consent to the processing of my data to receive information about the webinar.',
+  cta:'Reserve my seat', clients:'Our clients',
+  pitchH:'Every AI tool tries to make presentations for you. The problem is still the same.',
+  pitch1:'For most companies, making presentations takes far too much time. That is why every new AI tool promises to fix it.',
+  pitch2:'But a slide generated in ten seconds that nobody understands <strong>does not save time</strong>, it moves it elsewhere: to whoever has to fix it, whoever has to listen to it, whoever has to decide.',
+  pitch3:'In the webinar you will see how the Lean Presentation Design method becomes the starting point for using AI well: <strong>first you decide what to say, then you let the machine do the repetitive part.</strong>',
+  bookEyebrow:'The new edition', bookH:'Lean Presentation Design, updated for the age of AI',
+  bookP:"Maurizio La Cava's book is back in a revised and expanded version. Same method, new examples and a chapter for anyone working with generative AI tools today.",
+  bookBtn:'Discover the book', bookBtn2:'Register for the webinar',
+  spEyebrow:'Your speaker', spRole:'Author of Lean Presentation Design · MLC Presentation Design Consulting',
+  spBio:'For years he has helped companies and professionals build presentations that are clearer, faster to produce and more effective with their audience. His method, Lean Presentation Design, is now the foundation of MLC courses and tools.',
+  pill2:'Corporate training', pill3:'Presentations and AI',
+  finalH:'Thursday, January 21, at 17:00 CET', finalP:'45 minutes to learn how to make better presentations with AI, without spending hours on slides.',
+  ok:"Done, you're registered. We sent you a confirmation email.", errF:'Please check first name, last name and email.', errP:'Privacy policy consent is required.',
+  errS:'Something went wrong. Please try again shortly or write to info@mlcpresentations.com.'
+ }
+};
+let lang = 'it';
+function setLang(l, push){
+  lang = T[l] ? l : 'it';
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v !== undefined) el.innerHTML = v; });
+  document.getElementById('bookLink').href = CONFIG.BOOK_URL[lang];
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  if (push) { try { const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch (_) {} }
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'it', false);
+
+const form = document.getElementById('reg'), msg = document.getElementById('msg');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = T[lang];
+  msg.className = 'msg';
+  const d = Object.fromEntries(new FormData(form));
+  if (d.website) return; // honeypot
+  if (!d.nome || !d.cognome || !/^\S+@\S+\.\S+$/.test(d.email || '')) { msg.className='msg err'; msg.textContent=t.errF; return; }
+  if (!document.getElementById('privacy').checked) { msg.className='msg err'; msg.textContent=t.errP; return; }
+  const btn = form.querySelector('button'); btn.disabled = true;
+  try {
+    const r = await fetch(CONFIG.ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({nome:d.nome, cognome:d.cognome, email:d.email, ruolo:d.ruolo, azienda:d.azienda, lang, webinarDate:CONFIG.WEBINAR_DATE[lang]})});
+    if (!r.ok) throw new Error();
+    form.reset(); msg.className='msg ok'; msg.textContent=t.ok;
+  } catch { msg.className='msg err'; msg.textContent=t.errS; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
