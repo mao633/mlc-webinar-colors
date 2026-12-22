@@ -67,6 +67,10 @@ h1{font-size:clamp(34px,5vw,56px);margin-bottom:22px}
 .btn{display:inline-block;background:var(--yellow);color:#000;border:0;border-radius:4px;font:inherit;font-weight:800;padding:15px 26px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(.95)}
 .btn.block{width:100%;font-size:17px}
+.done{display:flex;gap:12px;align-items:flex-start;padding:18px;background:#eef7f0;border:2px solid #0a6b2d;border-radius:6px;margin-top:8px}
+.done[hidden]{display:none}
+.done svg{width:28px;height:28px;flex:none}
+.done p{color:#0a6b2d;font-weight:700;font-size:15px}
 .msg{margin-top:12px;font-size:14px;display:none}
 .msg.ok{display:block;color:#0a6b2d;font-weight:700}
 .msg.err{display:block;color:#b00020}
@@ -149,13 +153,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <div class="field"><label for="cognome" data-i18n="fSurname"></label><input id="cognome" name="cognome" autocomplete="family-name" required></div>
       </div>
       <div class="field"><label for="email" data-i18n="fEmail"></label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="ruolo" data-i18n="fRole"></label><input id="ruolo" name="ruolo" autocomplete="organization-title"></div>
-      <div class="field"><label for="azienda" data-i18n="fCompany"></label><input id="azienda" name="azienda" autocomplete="organization"></div>
+      <div class="field"><label for="ruolo" data-i18n="fRole"></label><input id="ruolo" name="ruolo" autocomplete="organization-title" required></div>
+      <div class="field"><label for="azienda" data-i18n="fCompany"></label><input id="azienda" name="azienda" autocomplete="organization" required></div>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="privacy"><input type="checkbox" id="privacy" required><span data-i18n="privacy"></span></label>
       <button class="btn block" type="submit" data-i18n="cta"></button>
       <p class="msg" id="msg" role="status"></p>
     </form>
+    <div class="done" id="done" role="status" aria-live="polite" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0a6b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg>
+      <p data-i18n="ok"></p>
+    </div>
   </aside>
 </section>
 
@@ -229,7 +237,7 @@ const T = {
   bonus:"Partecipando avrai accesso all'estratto della nuova edizione",
   formTitle:'Riserva il mio posto', date:'Giovedì 21 gennaio 2027', time:'12:00-12:45',
   formSub:'Webinar online in italiano su Microsoft Teams. Se non riesci a esserci, ricevi comunque la registrazione.',
-  fName:'Nome', fSurname:'Cognome', fEmail:'Email di lavoro', fRole:'Ruolo', fCompany:'Azienda (facoltativo)',
+  fName:'Nome', fSurname:'Cognome', fEmail:'Email di lavoro', fRole:'Ruolo', fCompany:'Azienda',
   privacy:'Ho letto la <a href="'+PRIV+'" target="_blank" rel="noopener">privacy policy</a> e acconsento al trattamento dei miei dati per ricevere informazioni sul webinar.',
   cta:'Riserva il mio posto', clients:'I nostri clienti',
   pitchH:'Tutte le AI provano a fare le presentazioni al posto tuo. Il problema resta lo stesso.',
@@ -243,7 +251,7 @@ const T = {
   spBio:'Da anni aiuta aziende e professionisti a costruire presentazioni più chiare, più rapide da realizzare e più efficaci con chi le ascolta. Il suo metodo, il Lean Presentation Design, è oggi alla base dei corsi e degli strumenti MLC.',
   pill2:'Formazione aziendale', pill3:'Presentazioni e AI',
   finalH:'Giovedì 21 gennaio, alle 12:00', finalP:'45 minuti per capire come fare presentazioni migliori con l\'AI, senza passare ore sulle slide.',
-  ok:'Fatto, sei iscritto. Ti abbiamo scritto una mail di conferma.', errF:'Controlla nome, cognome ed email.', errP:'Serve il consenso alla privacy policy.',
+  ok:'Fatto, sei iscritto. Ti abbiamo scritto una mail di conferma.', errF:'Compila tutti i campi e controlla l\'email.', errP:'Serve il consenso alla privacy policy.',
   errS:'Qualcosa è andato storto. Riprova tra poco o scrivi a info@mlcpresentations.com.'
  },
  en: {
@@ -258,7 +266,7 @@ const T = {
   bonus:'Attend and get access to an excerpt of the new edition',
   formTitle:'Reserve my seat', date:'Thursday, January 21, 2027', time:'17:00-17:45 CET',
   formSub:"Online webinar in English on Microsoft Teams. If you can't make it live, you will still receive the recording.",
-  fName:'First name', fSurname:'Last name', fEmail:'Work email', fRole:'Role', fCompany:'Company (optional)',
+  fName:'First name', fSurname:'Last name', fEmail:'Work email', fRole:'Role', fCompany:'Company',
   privacy:'I have read the <a href="'+PRIV+'" target="_blank" rel="noopener">privacy policy</a> and consent to the processing of my data to receive information about the webinar.',
   cta:'Reserve my seat', clients:'Our clients',
   pitchH:'Every AI tool tries to make presentations for you. The problem is still the same.',
@@ -272,7 +280,7 @@ const T = {
   spBio:'For years he has helped companies and professionals build presentations that are clearer, faster to produce and more effective with their audience. His method, Lean Presentation Design, is now the foundation of MLC courses and tools.',
   pill2:'Corporate training', pill3:'Presentations and AI',
   finalH:'Thursday, January 21, at 17:00 CET', finalP:'45 minutes to learn how to make better presentations with AI, without spending hours on slides.',
-  ok:"Done, you're registered. We sent you a confirmation email.", errF:'Please check first name, last name and email.', errP:'Privacy policy consent is required.',
+  ok:"Done, you're registered. We sent you a confirmation email.", errF:'Please fill in all fields and check your email.', errP:'Privacy policy consent is required.',
   errS:'Something went wrong. Please try again shortly or write to info@mlcpresentations.com.'
  }
 };
@@ -297,14 +305,14 @@ form.addEventListener('submit', async e => {
   msg.className = 'msg';
   const d = Object.fromEntries(new FormData(form));
   if (d.website) return; // honeypot
-  if (!d.nome || !d.cognome || !/^\S+@\S+\.\S+$/.test(d.email || '')) { msg.className='msg err'; msg.textContent=t.errF; return; }
+  if (!d.nome || !d.cognome || !d.ruolo || !d.azienda || !/^\S+@\S+\.\S+$/.test(d.email || '')) { msg.className='msg err'; msg.textContent=t.errF; return; }
   if (!document.getElementById('privacy').checked) { msg.className='msg err'; msg.textContent=t.errP; return; }
   const btn = form.querySelector('button'); btn.disabled = true;
   try {
     const r = await fetch(CONFIG.ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({nome:d.nome, cognome:d.cognome, email:d.email, ruolo:d.ruolo, azienda:d.azienda, lang, webinarDate:CONFIG.WEBINAR_DATE[lang]})});
     if (!r.ok) throw new Error();
-    form.reset(); msg.className='msg ok'; msg.textContent=t.ok;
+    form.reset(); msg.className='msg'; msg.textContent=''; form.hidden = true; document.getElementById('done').hidden = false;
   } catch { msg.className='msg err'; msg.textContent=t.errS; }
   btn.disabled = false;
 });
