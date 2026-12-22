@@ -95,9 +95,11 @@ module.exports = async (req, res) => {
     const firstName = (body.nome || '').trim();
     const lastName = (body.cognome || '').trim();
     const email = (body.email || '').trim().toLowerCase();
+    const role = (body.ruolo || '').trim();
+    const company = (body.azienda || '').trim();
     const lang = body.lang === 'en' ? 'en' : 'it';
 
-    if (!firstName || !lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (!firstName || !lastName || !role || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return res.status(400).json({ error: 'dati mancanti o non validi' });
     }
 
